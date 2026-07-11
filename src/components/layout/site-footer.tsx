@@ -8,11 +8,11 @@ import { BackToTop } from "./back-to-top";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-surface">
+    <footer className="border-t border-border bg-surface/95">
       <Container className="py-10 sm:py-14">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
           <div>
-            <Link href="/" className="text-lg font-semibold text-primary">
+            <Link href="/" className="animated-underline text-lg font-semibold text-primary">
               {profile.name}
             </Link>
             <p className="mt-4 max-w-md text-sm leading-7 text-secondary">{profile.summary}</p>
@@ -27,7 +27,7 @@ export function SiteFooter() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-sm text-secondary transition hover:text-primary"
+                  className="animated-underline w-fit text-sm text-secondary transition hover:text-primary"
                 >
                   {item.label}
                 </Link>

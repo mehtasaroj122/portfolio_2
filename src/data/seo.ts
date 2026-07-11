@@ -7,7 +7,7 @@ export const defaultSeo = {
   title: "Saroj Mehta — Android & Web Developer",
   description:
     "Portfolio of Saroj Mehta, an Android and web developer from Nepal creating responsive websites, mobile applications, and full-stack digital systems.",
-  image: "/projects/library-management-system.png",
+  image: "/opengraph-image",
 };
 
 export function createMetadata({

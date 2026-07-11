@@ -7,9 +7,9 @@ export const profile = {
   summary:
     "Diploma in Information Technology student building responsive websites, Android applications, and practical full-stack digital systems.",
   intro:
-    "I enjoy turning real operational problems into clean, usable software. My work focuses on readable interfaces, structured data, and systems that are simple enough to maintain after launch.",
-  email: "your.email@example.com",
-  phone: "Add phone number",
+    "I enjoy turning real academic and user problems into clean, usable software. My work focuses on readable interfaces, structured data, and systems that remain understandable after launch.",
+  email: null,
+  phone: null,
   image: "/images/image.png",
   cv: "/documents/saroj_cv.pdf",
   cvLabel: "Download CV",

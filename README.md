@@ -1,67 +1,90 @@
 # Saroj Mehta Portfolio
 
-Premium developer portfolio for Saroj Kumar Mehta, an Android and web developer and Diploma in Information Technology student from Nepal.
+Production-ready developer portfolio for **Saroj Kumar Mehta** — **Saroj Mehta**, an **Android & Web Developer** from **Nepal** currently studying **Diploma in Information Technology** at **Manmohan Memorial Polytechnic**.
 
-Built from scratch with:
+The portfolio is designed for recruiters, internship providers, clients, and developers. It presents Saroj honestly as a serious emerging developer, with the **Library Management System** as the main case study.
 
-- Next.js 16.2.10
+## Main Features
+
+- Premium dark/light/system theme portfolio
+- Sticky responsive navigation with mobile menu, focus trap, Escape close, and active-section tracking
+- Asymmetric hero with profile image, role, location, CV action, work action, and contact action
+- Featured Library Management System case study
+- Dynamic project pages via `/projects/[slug]`
+- Data-driven skills, education, services, learning, social links, projects, and SEO metadata
+- Server-side contact API with validation, honeypot spam protection, and basic rate limiting
+- Clear unavailable states for missing email, GitHub, LinkedIn, demo, and source links
+- Accessible reduced-motion behavior
+- SVG favicon, generated Open Graph image, sitemap, robots file, and web manifest
+- Security headers configured in `next.config.ts`
+- Playwright and axe smoke tests for routes, navigation, forms, responsiveness, and accessibility
+
+## Technology Stack
+
+- Next.js 16 App Router
 - React 19
 - TypeScript
-- App Router
 - Tailwind CSS 4
-- ESLint
-- Prettier
 - GSAP
 - Framer Motion
 - Lucide React
+- Next.js Image and font optimization
+- ESLint
+- Prettier
+- Playwright
+- axe-core Playwright
 
-## Routes
+## Folder Structure
 
-- `/` - Homepage with loader, hero, featured project, about, skills, journey, education, capabilities, current learning, contact CTA, and footer.
-- `/projects` - Project index with honest project status labels.
-- `/projects/[slug]` - Dynamic project detail route.
-- `/projects/library-management-system` - Main Library Management System case study, statically generated.
-- `/contact` - Contact page with privacy-safe demo form behavior.
-- `/api/contact` - Server-side contact validation endpoint with honeypot and basic rate limiting.
-- `/thank-you` - Privacy-safe success state.
-- `/_not-found` - Custom not-found UI via `src/app/not-found.tsx`.
-- `/sitemap.xml` - Metadata route.
-- `/robots.txt` - Metadata route.
-- `/manifest.webmanifest` - Web app manifest.
-- `/icon.svg` - SVG favicon using the initials SM.
+```text
+src/
+  app/
+    api/contact/
+    contact/
+    projects/[slug]/
+    globals.css
+    layout.tsx
+    manifest.ts
+    opengraph-image.tsx
+    robots.ts
+    sitemap.ts
+  components/
+    animations/
+    forms/
+    layout/
+    motion/
+    projects/
+    sections/
+    ui/
+  data/
+  hooks/
+  lib/
+  types/
+  utils/
+tests/
+  e2e/
+public/
+  documents/
+  icons/
+  images/
+  projects/
+```
 
-## Asset Locations
-
-Expected files are wired from:
-
-- `public/images/image.png`
-- `public/images/lms.png`
-- `public/images/saroj_cv.pdf`
-- `public/projects/library-management-system.png`
-- `public/documents/saroj_cv.pdf`
-- `public/icons/sm.svg`
-
-If an image fails to load, the app shows a polished fallback visual. If a URL is not available, buttons render as disabled fallback UI instead of broken links.
-
-## Content Editing
-
-Most portfolio content is centralized:
-
-- `src/data/profile.ts` - name, role, location, email placeholder, CV path, profile image path.
-- `src/data/projects.ts` - project details, case-study content, technologies, links, future improvements.
-- `src/data/skills.ts` - skill groups and current learning.
-- `src/data/education.ts` - education and journey timeline.
-- `src/data/navigation.ts` - navigation links.
-- `src/data/socials.ts` - social links and placeholders.
-- `src/data/contact.ts` - contact endpoint, email placeholder, and setup note.
-- `src/data/services.ts` - honest capabilities and services.
-- `src/data/portfolio.ts` - combined editable portfolio data export.
-- `src/data/seo.ts` - metadata, canonical URL, Open Graph defaults, Person schema.
-
-## Commands
+## Installation
 
 ```bash
 npm install
+```
+
+Install Playwright browser runtime if needed:
+
+```bash
+npx playwright install chromium
+```
+
+## Development Commands
+
+```bash
 npm run dev
 npm run typecheck
 npm run lint
@@ -69,70 +92,154 @@ npm run format:check
 npm run format
 npm run build
 npm run start
+npm run test:e2e
 ```
 
-## Validation Completed
+## Environment Variables
 
-The following checks passed:
+Copy `.env.example` to `.env.local` for local development.
+
+```env
+NEXT_PUBLIC_SITE_URL=https://your-domain.example
+CONTACT_RECEIVER_EMAIL=
+CONTACT_PROVIDER=
+NEXT_PUBLIC_ANALYTICS_ENABLED=false
+```
+
+Current contact delivery is intentionally disabled until a real provider is wired on the server.
+
+## Contact Form Configuration
+
+The contact endpoint is located at `src/app/api/contact/route.ts`.
+
+Current behavior:
+
+- Validates name, email, opportunity type, and message length
+- Rejects honeypot submissions
+- Applies basic in-memory rate limiting
+- Returns setup instructions when no provider is configured
+- Never displays a false success state when delivery is not configured
+
+To enable production delivery:
+
+1. Add `CONTACT_RECEIVER_EMAIL`
+2. Add `CONTACT_PROVIDER`
+3. Integrate a provider such as Resend, SendGrid, Postmark, or another server-side email service inside `src/app/api/contact/route.ts`
+4. Keep API keys in environment variables only
+
+## Asset Replacement
+
+Primary assets:
+
+- Profile image: `public/images/image.png`
+- Library Management System image: `public/projects/library-management-system.png`
+- CV: `public/documents/saroj_cv.pdf`
+- Favicon/manifest icon: `public/icons/sm.svg`
+
+Legacy copied assets from the initial brief are still available under `public/images/` where applicable.
+
+## Content Editing
+
+Most visible content is centralized:
+
+- `src/data/profile.ts`
+- `src/data/projects.ts`
+- `src/data/skills.ts`
+- `src/data/education.ts`
+- `src/data/services.ts`
+- `src/data/socials.ts`
+- `src/data/contact.ts`
+- `src/data/navigation.ts`
+- `src/data/seo.ts`
+
+Missing private contact/social values should remain `null` until real values are supplied. The UI will show unavailable states instead of broken links.
+
+## SEO And Metadata
+
+Implemented:
+
+- Unique page titles and descriptions
+- Canonical URL support
+- Open Graph and Twitter metadata
+- Generated `opengraph-image`
+- Person schema
+- Website schema
+- Project schema on project pages
+- Sitemap
+- Robots file
+- SVG favicon
+- Web manifest
+
+Update `siteUrl` in `src/data/seo.ts` before deployment.
+
+## Accessibility Features
+
+- Semantic landmarks
+- Skip-to-content link
+- Keyboard-accessible navigation
+- Mobile menu focus trap
+- Escape-key menu close
+- Visible focus states
+- Form labels and live feedback
+- Reduced-motion support
+- Accessible disabled/unavailable states
+- Meaningful alt text
+- Automated axe smoke tests
+
+## Performance Considerations
+
+- App Router static generation for public pages
+- Next.js font optimization
+- Next.js Image optimization
+- Reserved image containers to reduce layout shift
+- Motion reduced or disabled for reduced-motion users
+- Minimal third-party scripts
+- Analytics placeholder disabled by default
+- Local production smoke result: LCP `244ms`, CLS `0`
+
+Run Lighthouse or WebPageTest after deployment for hosted, throttled metrics.
+
+## Deployment
+
+For Vercel:
+
+1. Push the repository to GitHub or another Git provider
+2. Import the project into Vercel
+3. Set the production domain
+4. Update `siteUrl` in `src/data/seo.ts`
+5. Configure contact provider environment variables when ready
+6. Run the production build
+7. Verify `/`, `/projects`, `/projects/library-management-system`, `/contact`, `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, and `/opengraph-image`
+
+For other Next.js-compatible hosts, use:
+
+```bash
+npm install
+npm run build
+npm run start
+```
+
+## Validation
+
+Latest completed checks:
 
 ```bash
 npm run typecheck
 npm run lint
 npm run format:check
 npm run build
+npm run test:e2e
 ```
 
-Production route probe:
+Browser QA currently covers 33 tests across routes, assets, contact validation, navigation, theme persistence, responsive overflow, reduced motion, and axe accessibility smoke checks.
 
-```text
-/ -> 200
-/projects -> 200
-/projects/library-management-system -> 200
-/contact -> 200
-/thank-you -> 200
-/sitemap.xml -> 200
-/robots.txt -> 200
-/manifest.webmanifest -> 200
-/icon.svg -> 200
-/images/image.png -> 200
-/projects/library-management-system.png -> 200
-/documents/saroj_cv.pdf -> 200
-/missing-route-check -> 404
-/api/contact POST -> 501
-```
+## Known Limitations
 
-The `/api/contact` `501` response is intentional until an email provider is configured. The endpoint still validates fields, blocks honeypot submissions, and rate-limits repeated attempts.
+- Real email address, GitHub URL, LinkedIn URL, and optional phone number are not supplied yet.
+- Contact form delivery is not connected to a provider yet.
+- Live demo and public source-code links for the Library Management System are not supplied yet.
+- `npm audit` reports a moderate advisory from Next.js’ nested PostCSS dependency. The npm-suggested forced fix would downgrade Next.js to `9.3.3`, so do not apply it. Update Next.js when a stable patched release is available.
 
-## Contact Form Setup
+## License
 
-The contact form is server-validated in `src/app/api/contact/route.ts`.
-
-Current behavior:
-
-- Validates name, email, opportunity type, and message length.
-- Includes a hidden honeypot field.
-- Applies a simple in-memory rate limit.
-- Returns setup instructions when delivery is not configured.
-
-To enable production delivery:
-
-1. Set `CONTACT_RECEIVER_EMAIL`.
-2. Set `CONTACT_PROVIDER`.
-3. Add a server-side email provider integration inside `src/app/api/contact/route.ts`.
-4. Keep provider credentials in environment variables only.
-
-## Audit Note
-
-`npm audit` currently reports a moderate advisory from Next.js' nested PostCSS dependency. The only npm-suggested fix is `npm audit fix --force`, which would downgrade Next.js to `9.3.3` and break the requested modern App Router setup. Do not apply that forced downgrade. Re-run `npm update next` when a stable patched Next.js release is available.
-
-## Details Still Needed
-
-- Real email address.
-- GitHub URL.
-- LinkedIn URL.
-- Phone number, if it should be shown.
-- Final canonical domain to replace `https://sarojmehta.dev`.
-- Confirmed institution name and education dates.
-- Live demo URL for the Library Management System, if available.
-- Source-code repository URL, if public.
-- Any additional real projects with screenshots and scope details.
+No open-source license has been selected yet. Treat this portfolio as all rights reserved until Saroj chooses a license.

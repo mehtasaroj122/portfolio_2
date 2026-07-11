@@ -36,7 +36,7 @@ export function AssetImage({
         fill
         priority={priority}
         sizes={sizes}
-        className={cx("object-cover", imageClassName)}
+        className={cx("pointer-events-none object-cover", imageClassName)}
         onError={() => setFailed(true)}
       />
     </div>

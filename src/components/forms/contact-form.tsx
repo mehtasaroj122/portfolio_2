@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Clipboard, Send, XCircle } from "lucide-react";
+import { CheckCircle2, Clipboard, Loader2, Send, Settings2, XCircle } from "lucide-react";
 import { useState } from "react";
 import { contact } from "@/data/contact";
 import { profile } from "@/data/profile";
@@ -60,6 +60,14 @@ export function ContactForm() {
   }
 
   async function copyEmail() {
+    if (!profile.email) {
+      setState({
+        status: "setup",
+        message: "A public email address has not been supplied yet.",
+      });
+      return;
+    }
+
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
@@ -72,10 +80,7 @@ export function ContactForm() {
   const isBusy = state.status === "loading";
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="grid gap-4 rounded-xl border border-border bg-surface p-5 shadow-soft sm:p-6"
-    >
+    <form onSubmit={handleSubmit} className="premium-panel grid gap-4 rounded-2xl p-5 sm:p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-medium text-primary">
           Name
@@ -97,7 +102,7 @@ export function ContactForm() {
             name="email"
             type="email"
             autoComplete="email"
-            placeholder="you@example.com"
+            placeholder="name@domain.com"
             maxLength={120}
           />
         </label>
@@ -140,6 +145,8 @@ export function ContactForm() {
           >
             {state.status === "success" ? (
               <CheckCircle2 className="mt-0.5 shrink-0 text-accent" aria-hidden="true" size={18} />
+            ) : state.status === "setup" ? (
+              <Settings2 className="mt-0.5 shrink-0 text-accent" aria-hidden="true" size={18} />
             ) : state.status === "error" ? (
               <XCircle className="mt-0.5 shrink-0 text-red-400" aria-hidden="true" size={18} />
             ) : null}
@@ -152,29 +159,27 @@ export function ContactForm() {
         <button
           type="button"
           onClick={copyEmail}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-primary transition hover:border-accent/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          disabled={!profile.email}
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-primary transition hover:border-accent/60 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-border"
         >
           <Clipboard aria-hidden="true" size={17} />
-          {copied ? "Email copied" : "Copy email"}
+          {profile.email ? (copied ? "Email copied" : "Copy email") : "Email pending"}
         </button>
         <button
           type="submit"
           disabled={isBusy}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-accent bg-accent px-5 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-70"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-accent bg-accent px-5 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-70"
         >
-          <Send aria-hidden="true" size={17} />
+          {isBusy ? (
+            <Loader2 className="animate-spin" aria-hidden="true" size={17} />
+          ) : (
+            <Send aria-hidden="true" size={17} />
+          )}
           {isBusy ? "Checking" : "Send message"}
         </button>
       </div>
       <p className="text-sm text-secondary">
-        Prefer email? Use{" "}
-        <a
-          className="font-semibold text-accent underline-offset-4 hover:underline"
-          href={`mailto:${profile.email}`}
-        >
-          {profile.email}
-        </a>
-        .
+        Prefer email? A public email address can be added in the portfolio data file when ready.
       </p>
     </form>
   );

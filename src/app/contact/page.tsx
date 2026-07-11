@@ -29,6 +29,12 @@ export default function ContactPage() {
               <h2 className="text-lg font-semibold text-primary">Direct details</h2>
               <p className="mt-3 text-sm leading-7 text-secondary">Location: {profile.location}</p>
               <p className="mt-1 text-sm leading-7 text-secondary">Timezone: {profile.timezone}</p>
+              <p className="mt-1 text-sm leading-7 text-secondary">
+                Email: {profile.email ?? "Not supplied yet"}
+              </p>
+              <p className="mt-1 text-sm leading-7 text-secondary">
+                Phone: {profile.phone ?? "Not supplied yet"}
+              </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {socialLinks.map((item) => (
                   <ButtonLink

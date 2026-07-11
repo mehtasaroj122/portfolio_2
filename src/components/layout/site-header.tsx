@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { navigation } from "@/data/navigation";
@@ -17,6 +18,7 @@ export function SiteHeader() {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const hasMenuOpenedRef = useRef(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -165,35 +167,41 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {open ? (
-        <div
-          ref={menuRef}
-          className="fixed inset-x-0 top-16 z-40 border-b border-border bg-background p-5 shadow-2xl lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-        >
-          <nav aria-label="Mobile navigation" className="grid gap-2">
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className={cx(
-                  "rounded-lg border border-border bg-surface px-4 py-3 text-base font-medium",
-                  isActive(item.href) ? "text-accent" : "text-primary",
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <ButtonLink href={profile.cv} download variant="primary" className="mt-2 w-full">
-              {profile.cvLabel}
-            </ButtonLink>
-          </nav>
-        </div>
-      ) : null}
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            ref={menuRef}
+            className="fixed inset-x-0 top-16 z-40 border-b border-border bg-background/96 p-5 shadow-2xl backdrop-blur-xl lg:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={reduceMotion ? false : { opacity: 0, y: -10 }}
+            animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+          >
+            <nav aria-label="Mobile navigation" className="grid gap-2">
+              {navigation.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={cx(
+                    "rounded-xl border border-border bg-surface px-4 py-3 text-base font-medium transition active:translate-y-px",
+                    isActive(item.href) ? "text-accent" : "text-primary",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <ButtonLink href={profile.cv} download variant="primary" className="mt-2 w-full">
+                {profile.cvLabel}
+              </ButtonLink>
+            </nav>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </header>
   );
 }

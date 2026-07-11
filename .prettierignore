@@ -1,6 +1,8 @@
 .next
 node_modules
 package-lock.json
+test-results
+playwright-report
 AGENTS.md
 CLAUDE.md
 next.config.ts

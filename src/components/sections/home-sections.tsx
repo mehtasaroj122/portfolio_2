@@ -42,12 +42,18 @@ const capabilities = [
 
 export function IntroSection() {
   return (
-    <section className="border-y border-border bg-surface py-10">
+    <section className="border-y border-border bg-surface py-12">
       <Container>
         <Reveal>
-          <p className="max-w-5xl text-balance text-2xl font-medium leading-snug text-primary sm:text-3xl">
-            {profile.intro}
-          </p>
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+            <p className="text-balance text-2xl font-semibold leading-snug text-primary sm:text-3xl">
+              {profile.intro}
+            </p>
+            <p className="copy-measure text-base leading-8 text-secondary">
+              The portfolio is organized around practical proof: a main system case study, the stack behind
+              it, and the learning path that explains where Saroj is headed next.
+            </p>
+          </div>
         </Reveal>
       </Container>
     </section>
@@ -61,8 +67,8 @@ export function FeaturedProjectSection() {
         <Reveal>
           <SectionHeader
             eyebrow="Featured project"
-            title="Library Management System as the main technical story."
-            description="The case study presents the problem, user roles, data structure, responsive design direction, Android support concept, and future improvements without claiming unsupplied results."
+            title="A library system presented as a serious product story."
+            description="The case study explains the problem, role-based workflows, data structure, responsive design direction, Android support concept, and future improvements without claiming unsupplied results."
           />
         </Reveal>
         <div className="mt-10">
@@ -84,8 +90,8 @@ export function AdditionalProjectsSection() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeader
             eyebrow="Additional work"
-            title="Project structure that can grow honestly."
-            description="Secondary items are labeled by status so future work can be added without inflating experience."
+            title="A project system ready for real additions."
+            description="Draft and learning projects stay editable in the data layer, but only published work appears in the public portfolio."
           />
           <ButtonLink href="/projects" variant="primary" icon={ArrowRight}>
             All Projects
@@ -100,9 +106,9 @@ export function AdditionalProjectsSection() {
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-xl border border-border bg-background p-6 text-secondary">
-            Additional project entries are prepared in the data file and will appear here when marked as
-            published.
+          <div className="mt-10 rounded-2xl border border-dashed border-border bg-background p-6 text-secondary">
+            Additional project drafts are prepared privately. They will appear here only after real scope,
+            screenshots, and links are ready.
           </div>
         )}
       </Container>
@@ -118,11 +124,11 @@ export function AboutSection() {
           <Reveal>
             <SectionHeader
               eyebrow="About"
-              title="A developer building practical skill through real systems."
+              title="A developer building practical skill through useful systems."
             />
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="grid gap-5 text-lg leading-8 text-secondary">
+            <div className="grid gap-5 text-base leading-8 text-secondary sm:text-lg">
               <p>
                 I&apos;m Saroj Mehta, an Android and web developer from Nepal currently studying Diploma in
                 Information Technology. I enjoy turning ideas and real-world problems into practical digital
@@ -160,7 +166,7 @@ export function SkillsSection() {
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {skillGroups.map((group, index) => (
             <Reveal key={group.title} delay={index * 0.06}>
-              <article className="h-full rounded-xl border border-border bg-background p-6 shadow-soft">
+              <article className="h-full rounded-2xl border border-border bg-background p-6 shadow-soft transition hover:border-accent/45">
                 <h3 className="text-xl font-semibold text-primary">{group.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-secondary">{group.description}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
@@ -184,16 +190,18 @@ export function JourneySection() {
         <Reveal>
           <SectionHeader
             eyebrow="Journey"
-            title="A focused development path, not an inflated career story."
+            title="A focused development path from interface basics to system thinking."
           />
         </Reveal>
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4">
           {journey.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.08}>
-              <article className="h-full rounded-xl border border-border bg-surface p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{item.label}</p>
-                <h3 className="mt-4 text-xl font-semibold text-primary">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-secondary">{item.description}</p>
+              <article className="grid gap-4 rounded-2xl border border-border bg-surface p-5 sm:grid-cols-[8rem_1fr] sm:items-start">
+                <p className="font-mono text-xs uppercase tracking-[0.1em] text-accent">{item.label}</p>
+                <div>
+                  <h3 className="text-xl font-semibold text-primary">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-secondary">{item.description}</p>
+                </div>
               </article>
             </Reveal>
           ))}
@@ -244,8 +252,8 @@ export function CapabilitiesSection() {
         <Reveal>
           <SectionHeader
             eyebrow="Capabilities"
-            title="Useful work Saroj can support."
-            description="These are positioned as capabilities, not fake services backed by imaginary clients."
+            title="Useful work Saroj can support with honest scope."
+            description="These capabilities describe the kind of implementation support Saroj can provide without positioning him as an agency."
           />
         </Reveal>
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
@@ -253,7 +261,7 @@ export function CapabilitiesSection() {
             const Icon = item.icon;
             return (
               <Reveal key={item.title} delay={index * 0.08}>
-                <article className="h-full rounded-xl border border-border bg-surface p-6 transition hover:-translate-y-1 hover:border-accent/50">
+                <article className="h-full rounded-2xl border border-border bg-surface p-6 transition hover:-translate-y-1 hover:border-accent/50">
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-soft text-accent">
                     <Icon aria-hidden="true" size={24} />
                   </div>

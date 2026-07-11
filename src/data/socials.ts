@@ -22,8 +22,8 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: "Email",
-    href: "mailto:your.email@example.com",
+    href: null,
     icon: Mail,
-    unavailableLabel: "Email needed",
+    unavailableLabel: "Email address needed",
   },
 ];

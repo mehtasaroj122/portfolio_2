@@ -4,12 +4,18 @@
   --background: #08090d;
   --surface: #12141a;
   --soft: #191c24;
+  --elevated: #171a22;
   --primary: #f5f0e8;
-  --secondary: #a6a8b3;
-  --muted: #777b88;
+  --secondary: #b8bac4;
+  --muted: #8b8f9c;
   --accent: #7c5cff;
   --border: rgba(255, 255, 255, 0.1);
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.26);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --space-section: clamp(4.5rem, 8vw, 8.75rem);
+  --space-section-tight: clamp(3rem, 5vw, 5.5rem);
 }
 
 @theme inline {
@@ -17,6 +23,7 @@
   --color-foreground: var(--primary);
   --color-surface: var(--surface);
   --color-soft: var(--soft);
+  --color-elevated: var(--elevated);
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
   --color-muted: var(--muted);
@@ -32,9 +39,10 @@ html[data-theme="light"] {
   --background: #faf9f6;
   --surface: #ffffff;
   --soft: #f1f2f4;
+  --elevated: #f7f7f8;
   --primary: #111217;
-  --secondary: #666b76;
-  --muted: #7a7f8c;
+  --secondary: #565b66;
+  --muted: #717785;
   --accent: #6d55f2;
   --border: rgba(17, 18, 23, 0.1);
   --shadow: 0 18px 50px rgba(17, 18, 23, 0.08);
@@ -45,6 +53,7 @@ html[data-theme="light"] {
     --background: #faf9f6;
     --surface: #ffffff;
     --soft: #f1f2f4;
+    --elevated: #f7f7f8;
     --primary: #111217;
     --secondary: #666b76;
     --muted: #7a7f8c;
@@ -58,9 +67,10 @@ html[data-theme="dark"] {
   --background: #08090d;
   --surface: #12141a;
   --soft: #191c24;
+  --elevated: #171a22;
   --primary: #f5f0e8;
-  --secondary: #a6a8b3;
-  --muted: #777b88;
+  --secondary: #b8bac4;
+  --muted: #8b8f9c;
   --accent: #7c5cff;
   --border: rgba(255, 255, 255, 0.1);
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.26);
@@ -72,6 +82,10 @@ html[data-theme="dark"] {
 
 body {
   background: var(--background);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 44px 44px;
   color: var(--primary);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   overflow-x: hidden;
@@ -84,6 +98,7 @@ body {
 
 a {
   text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
 }
 
 img {
@@ -91,7 +106,73 @@ img {
 }
 
 .section-pad {
-  padding-block: clamp(4rem, 8vw, 8.75rem);
+  padding-block: var(--space-section);
+}
+
+.section-pad-tight {
+  padding-block: var(--space-section-tight);
+}
+
+.text-display {
+  font-size: clamp(3.2rem, 9vw, 7rem);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+}
+
+.text-hero-copy {
+  font-size: clamp(1.45rem, 3.2vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.text-section-title {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+}
+
+.copy-measure {
+  max-width: 68ch;
+}
+
+.premium-panel {
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, white 8%), var(--surface)), var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.animated-underline {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition:
+    background-size 180ms ease,
+    color 180ms ease;
+}
+
+.animated-underline:hover,
+.animated-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+* {
+  scrollbar-color: color-mix(in srgb, var(--accent) 55%, var(--muted)) var(--background);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--background);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 58%, var(--muted));
 }
 
 .field {
@@ -104,7 +185,8 @@ img {
   outline: none;
   transition:
     border-color 180ms ease,
-    box-shadow 180ms ease;
+    box-shadow 180ms ease,
+    background 180ms ease;
 }
 
 .field::placeholder {
@@ -114,6 +196,18 @@ img {
 .field:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+@media (max-width: 640px) {
+  .text-display {
+    font-size: clamp(2.9rem, 16vw, 4.5rem);
+    line-height: 0.96;
+  }
+
+  .text-hero-copy {
+    font-size: clamp(1.55rem, 8vw, 2.35rem);
+    line-height: 1.08;
+  }
 }
 
 .skip-link {

@@ -13,7 +13,7 @@ export function FallbackVisual({
   return (
     <div
       className={cx(
-        "flex aspect-[4/3] min-h-64 flex-col justify-between overflow-hidden rounded-xl border border-border bg-[linear-gradient(135deg,var(--surface),var(--soft))] p-6",
+        "flex aspect-[4/3] min-h-64 flex-col justify-between overflow-hidden rounded-xl border border-dashed border-border bg-[linear-gradient(135deg,var(--surface),var(--soft))] p-6",
         className,
       )}
     >

@@ -29,7 +29,7 @@ export function ButtonLink({
   download?: boolean;
 }) {
   const base = cx(
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition duration-200 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
     href ? "hover:-translate-y-0.5" : "cursor-not-allowed opacity-60",
     variants[variant],
     className,

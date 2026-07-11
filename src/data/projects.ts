@@ -43,11 +43,11 @@ export const projects: Project[] = [
     label: "Academic Project",
     published: true,
     summary:
-      "A complete academic system direction for organizing library records, users, books, issue flows, web portals, and mobile workflows through structured interfaces.",
+      "An academic library system planned around book records, user roles, issue workflows, web portals, and mobile-friendly access.",
     problem:
-      "Manual library workflows can make it difficult to track books, users, availability, issue history, and administrative updates consistently.",
+      "When library records are handled manually, staff can lose time tracking books, users, availability, issue history, and administrative updates.",
     solution:
-      "Present a focused digital system with clear user roles, searchable records, structured book data, and responsive screens for day-to-day library management.",
+      "Create a role-aware digital system with searchable records, structured book data, protected dashboards, and responsive screens for daily library work.",
     audience: ["Library administrators", "Students", "Teachers or staff", "IT evaluators"],
     roles: ["Admin", "Librarian", "Student or member"],
     features: [
@@ -144,15 +144,15 @@ export const projects: Project[] = [
       {
         title: "Library system interface",
         image: "/projects/library-management-system.png",
-        description: "Primary visual supplied for the Library Management System.",
+        description: "Primary interface direction for the Library Management System.",
       },
       {
-        title: "Dashboard flow placeholder",
+        title: "Dashboard screenshot pending",
         image: null,
         description: "Add an admin dashboard screenshot when the final screen is ready.",
       },
       {
-        title: "Mobile workflow placeholder",
+        title: "Mobile workflow screenshot pending",
         image: null,
         description: "Add Android or mobile portal screenshots when available.",
       },

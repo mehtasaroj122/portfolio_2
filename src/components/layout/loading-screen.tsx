@@ -4,23 +4,23 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export function LoadingScreen() {
-  const [visible, setVisible] = useState(() => {
-    if (typeof window === "undefined") {
-      return false;
-    }
-    return !window.sessionStorage.getItem("portfolio-loader-shown");
-  });
+  const [visible, setVisible] = useState(false);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!visible) {
+    if (window.sessionStorage.getItem("portfolio-loader-shown")) {
       return;
     }
 
     window.sessionStorage.setItem("portfolio-loader-shown", "true");
-    const timer = window.setTimeout(() => setVisible(false), reduceMotion ? 80 : 520);
-    return () => window.clearTimeout(timer);
-  }, [reduceMotion, visible]);
+    const showTimer = window.setTimeout(() => setVisible(true), 0);
+    const hideTimer = window.setTimeout(() => setVisible(false), reduceMotion ? 120 : 560);
+
+    return () => {
+      window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, [reduceMotion]);
 
   if (!visible) {
     return null;
