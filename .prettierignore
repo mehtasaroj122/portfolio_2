@@ -1,0 +1,9 @@
+.next
+node_modules
+package-lock.json
+AGENTS.md
+CLAUDE.md
+next.config.ts
+public/documents/*.pdf
+public/images/*.png
+public/projects/*.png
